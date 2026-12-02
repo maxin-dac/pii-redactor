@@ -2,11 +2,16 @@
 
 English | [Français](README.fr.md)
 
-PII Redactor is the action tool of the Data Suite: it actually applies the protections that privacy-risk-lens recommends. It detects sensitive columns (same heuristics as privacy-risk-lens), then applies a protection plan per column - masking, generalization, deterministic tokenization, deterministic pseudonymization, row suppression or column drop - and enforces a k-anonymity target on quasi-identifiers by progressive generalization. The protected dataset and its compliance report are decision-support artifacts.
+PII Redactor is a tool which applies protections on csv files. It detects sensitive columns, then applies a protection plan per column - masking, generalization, deterministic tokenization, deterministic pseudonymization, row suppression or column drop - and enforces a k-anonymity target on quasi-identifiers by progressive generalization.
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat&logo=python&logoColor=white)
 ![Streamlit 1.44+](https://img.shields.io/badge/Streamlit-1.44%2B-FF4B4B?style=flat&logo=streamlit&logoColor=white)
 ![pandas 2.2+](https://img.shields.io/badge/pandas-2.2%2B-150458?style=flat&logo=pandas&logoColor=white)
+![charset-normalizer 3.3.2+](https://img.shields.io/badge/charset--normalizer-3.3.2%2B-4B8BBE?style=flat&logo=python&logoColor=white)
+![pytest 8.0+](https://img.shields.io/badge/pytest-8.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+![pytest-cov 5.0+](https://img.shields.io/badge/pytest--cov-5.0%2B-0A9EDC?style=flat&logo=pytest&logoColor=white)
+
+![overview](assets/screenshots/overview.png)
 
 ## Capabilities
 
@@ -24,10 +29,23 @@ PII Redactor is the action tool of the Data Suite: it actually applies the prote
 - Export the protected CSV, the protection plan and the compliance report (JSON, Markdown, HTML).
 - Switch the interface between French and English.
 
+## Live demo
+
+Try the app online:
+
+<p align="left">
+  <a href="https://csv-pii-redactor.streamlit.app/" target="_blank">
+    <img src="https://img.shields.io/badge/Open_Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Open Streamlit Cloud" />
+  </a>
+</p>
+
 ## Run locally
 
 ```bash
-python -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
+git clone https://github.com/maxin-dac/pii-redactor.git
+cd pii-redactor
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -52,10 +70,6 @@ docker run -p 8501:8501 pii-redactor
 - A k-anonymity report does not cover l-diversity or t-closeness; an attacker with auxiliary knowledge may still re-identify rows.
 - The compliance report is a decision-support artifact, not a legal certification (RGPD or otherwise).
 
-## Configuration
-
-The tokenization salt, the k target and the per-column techniques are set on the Plan page. The Streamlit theme lives in `.streamlit/config.toml` and `assets/` (suite-shared styles).
-
 ## Project structure
 
 ```
@@ -66,7 +80,7 @@ core/
   k_anonymity.py        # k measurement + progressive generalization
   io.py                 # CSV reading (encoding/delimiter detection)
 report/exporters.py     # compliance report exporters
-ui/                     # suite-shared theme, nav, components
+ui/                     # theme, nav, components
 i18n/                   # FR/EN catalogs
 tests/                  # unit tests
 ```
@@ -77,4 +91,7 @@ MIT - see [LICENSE](LICENSE).
 
 ## Author
 
-Part of **La Suite Data** - a family of CSV analysis tools sharing the same UI/UX and architecture.
+Maxime NDACLEU - Data Analyst & BI
+
+![GitHub](https://img.shields.io/badge/GitHub-maxin--dac-181717?style=flat&logo=github&logoColor=white)
+![LinkedIn](https://img.shields.io/badge/LinkedIn-maximendacleu-0A66C2?style=flat&logo=linkedin&logoColor=white)

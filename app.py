@@ -170,17 +170,23 @@ def page_import() -> None:
     up = st.file_uploader(t("imp_upload", lang), type=["csv"], key="uploader")
 
     if up is not None:
-        df, truncated, enc, delim = read_csv_bytes(
-            up.getvalue(), max_rows=int(max_rows),
-            sep=sep_map[sep_label], encoding=enc_value,
-        )
-        s.df = df
-        s.filename = up.name
-        s.detections = None
-        s.k_before = None
-        s.redacted = None
-        s["_trunc_note"] = t("imp_truncated", lang, rows=int(max_rows)) if truncated else None
-        s["_meta"] = {"enc": enc, "delim": delim}
+        # re-ingest only on a new file or new read options: an ordinary rerun
+        # must not wipe the detection / redaction state
+        upload_id = getattr(up, "file_id", None) or (up.name, up.size)
+        full_id = (upload_id, int(max_rows), sep_map[sep_label], enc_value)
+        if s.get("_upload_id") != full_id:
+            df, truncated, enc, delim = read_csv_bytes(
+                up.getvalue(), max_rows=int(max_rows),
+                sep=sep_map[sep_label], encoding=enc_value,
+            )
+            s.df = df
+            s.filename = up.name
+            s.detections = None
+            s.k_before = None
+            s.redacted = None
+            s["_trunc_note"] = t("imp_truncated", lang, rows=int(max_rows)) if truncated else None
+            s["_meta"] = {"enc": enc, "delim": delim}
+            s["_upload_id"] = full_id
 
     if s.df is not None:
         meta = s.get("_meta", {})
@@ -209,6 +215,7 @@ def page_import() -> None:
                             "redacted", "logs", "k_after", "detections_after"):
                     s[key] = None
                 s["_trunc_note"] = None
+                s["_upload_id"] = None  # let the attached file re-ingest
                 st.rerun()
 
         if s.detections is not None:
