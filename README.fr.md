@@ -34,7 +34,7 @@ PII Redactor est un outil qui applique des protections sur un fichier csv. Il d√
 Tester l'application en ligne :
 
 <p align="left">
-  <a href="https://pii-redactor.streamlit.app/" target="_blank">
+  <a href="https://csv-pii-redactor.streamlit.app/" target="_blank">
     <img src="https://img.shields.io/badge/Ouvrir_Streamlit_Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Ouvrir Streamlit Cloud" />
   </a>
 </p>
